@@ -32,19 +32,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-// scrollspy: highlight the nav item of the section in view
-document.addEventListener('DOMContentLoaded', function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll('.s-nav-item[href^="#_"], .navbar-drawer-item[href^="#_"]'));
-  var anchors = links.length ? Array.prototype.slice.call(document.querySelectorAll('.section-anchor')) : [];
-  if (!anchors.length) return;
-  function spy() {
-    var y = window.scrollY + window.innerHeight * 0.35;
-    var current = 0;
-    anchors.forEach(function (a, i) { if (a.offsetTop <= y) current = i; });
-    links.forEach(function (l) {
-      l.classList.toggle('selected', l.getAttribute('href') === '#_' + (current + 1));
-    });
-  }
-  window.addEventListener('scroll', spy, { passive: true });
-  spy();
-});
+// nav items highlight on hover only (theme's a:hover rule);
+// the old scrollspy was removed — its offsetTop check always matched the
+// last anchor, leaving 合作夥伴 permanently marked as selected.
