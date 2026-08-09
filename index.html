@@ -4434,7 +4434,8 @@ h2.title-polish-inline + h4::after {
 .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
   max-width: 980px; margin: 8px auto 0; text-align: left; }
 .tm-card { background: #fff; border: 1px solid #e3e7de; border-radius: 12px;
-  padding: 26px 26px 18px; box-shadow: 0 3px 14px rgba(32,34,36,.06); }
+  padding: 26px 26px 20px; box-shadow: 0 3px 14px rgba(32,34,36,.06);
+  display: flex; flex-direction: column; }
 .tm-head { display: flex; align-items: center; gap: 18px; margin-bottom: 6px; }
 .tm-photo { width: 92px; height: 112px; border-radius: 10px !important; object-fit: cover;
   border: 2px solid #e6ecdf; flex: none; }
@@ -4447,7 +4448,26 @@ h2.title-polish-inline + h4::after {
   border-bottom: 1px dashed #d6ddcd; padding-bottom: 5px; }
 .tm-group ul { margin: 0; padding-left: 18px; }
 .tm-group li { font-size: 14.5px; color: #50555c; line-height: 1.85; list-style: disc; }
-@media (max-width: 760px) { .team-grid { grid-template-columns: 1fr; } }
+.tm-more { margin: 18px auto 0; align-self: center; background: #88a74b; color: #fff; border: 0;
+  font-size: 15px; letter-spacing: .1em; padding: 9px 28px; border-radius: 999px; cursor: pointer;
+  transition: background .15s; font-family: inherit; }
+.tm-more:hover { background: #6f8b3a; }
+.tm-modal { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center;
+  justify-content: center; background: rgba(32,34,36,.72); padding: 24px; }
+.tm-modal[hidden] { display: none; }
+.tm-modal-card { position: relative; background: #fff; color: #50555c; max-width: 720px; width: 100%;
+  max-height: 88vh; overflow-y: auto; padding: 40px 44px 30px; border-radius: 12px;
+  box-shadow: 0 12px 48px rgba(0,0,0,.35); text-align: left; }
+.tm-modal-close { position: absolute; top: 8px; right: 14px; border: 0; background: none;
+  font-size: 30px; line-height: 1; color: #888; cursor: pointer; }
+.tm-modal-close:hover { color: #202224; }
+.tm-quote { margin: 16px 0 4px; padding: 12px 18px; border-left: 3px solid #88a74b;
+  background: #f6f8f2; color: #4a5540; font-size: 15px; line-height: 1.9; }
+.tm-para { font-size: 14.5px; line-height: 2; margin: 14px 0 0; text-align: justify; }
+@media (max-width: 760px) {
+  .team-grid { grid-template-columns: 1fr; }
+  .tm-modal-card { padding: 34px 20px 22px; max-height: 92vh; }
+}
 </style>
 <div class="team-grid">
 <div class="tm-card">
@@ -4459,6 +4479,7 @@ h2.title-polish-inline + h4::after {
     </div>
   </div>
   <div class="tm-group"><h4>學歷與證照</h4><ul><li>佛羅里達大學家庭與婚姻諮商博士</li><li>臺師大教育心理與諮商輔導碩士</li><li>諮商心理師證書（諮心字第000101號）</li></ul></div><div class="tm-group"><h4>專長</h4><ul><li>家族治療、家庭與伴侶諮商</li><li>團體諮商、性別議題諮商</li><li>社區資源整合、精神醫療領域心理治療</li></ul></div><div class="tm-group"><h4>現職與特色</h4><ul><li>台灣幸福家庭學會理事長</li><li>衛福部青壯族心理健康支持方案特約心理師</li><li>累積逾50年助人服務經驗</li></ul></div>
+  <button class="tm-more" data-modal="tm-detail-huang">看更多資訊</button>
 </div>
 <div class="tm-card">
   <div class="tm-head">
@@ -4469,6 +4490,7 @@ h2.title-polish-inline + h4::after {
     </div>
   </div>
   <div class="tm-group"><h4>學歷與證照</h4><ul><li>樹德科技大學人類性學研究所博士</li><li>San Jose State University 諮商碩士</li><li>諮商心理師證書（諮心字第000443號）</li></ul></div><div class="tm-group"><h4>專業認證</h4><ul><li>美國 ACS 性學家</li><li>台灣性學會性教育師／性諮詢師／性治療師</li><li>世界華人性學家協會（WACS）性治療師</li></ul></div><div class="tm-group"><h4>專長</h4><ul><li>性諮商、性治療、親密關係</li><li>心理治療、人際關係與溝通</li><li>各類議題短期治療</li></ul></div>
+  <button class="tm-more" data-modal="tm-detail-lee">看更多資訊</button>
 </div>
 <div class="tm-card">
   <div class="tm-head">
@@ -4479,6 +4501,7 @@ h2.title-polish-inline + h4::after {
     </div>
   </div>
   <div class="tm-group"><h4>學歷與證照</h4><ul><li>國立嘉義大學輔導與諮商學系學士、碩士</li><li>諮商心理師證書（諮心字第001549號）</li><li>國小教師證書與輔導專長</li></ul></div><div class="tm-group"><h4>專長領域</h4><ul><li>學校個別及團體諮商</li><li>家庭教育與親子互動</li><li>人際關係與溝通、家校合作</li></ul></div><div class="tm-group"><h4>現職與經歷</h4><ul><li>高雄市左營區文府國小專任輔導教師</li><li>曾任嘉義市政府家庭教育學諮中心專任諮商心理師</li><li>具學校與家庭教育實務經驗</li></ul></div>
+  <button class="tm-more" data-modal="tm-detail-wang">看更多資訊</button>
 </div>
 <div class="tm-card">
   <div class="tm-head">
@@ -4489,8 +4512,72 @@ h2.title-polish-inline + h4::after {
     </div>
   </div>
   <div class="tm-group"><h4>學歷與證號</h4><ul><li>高師大諮商心理與復健諮商碩士</li><li>台灣教牧心理研究院教牧諮商碩士</li><li>諮心字第002866號／諮商督導證書</li></ul></div><div class="tm-group"><h4>專業訓練</h4><ul><li>溝通分析治療</li><li>認知行為治療、教練模式</li><li>超個人心理治療</li></ul></div><div class="tm-group"><h4>專長</h4><ul><li>個別、團體、伴侶、家族諮商</li><li>英語諮商、諮商督導、講座與工作坊</li><li>個人成長、原生家庭、生涯與身心健康議題</li></ul></div>
+  <button class="tm-more" data-modal="tm-detail-wu">看更多資訊</button>
 </div>
 </div>
+<div class="tm-modal" id="tm-detail-huang" role="dialog" aria-modal="true" aria-label="黃玫瑰 完整介紹" hidden>
+  <div class="tm-modal-card">
+    <button class="tm-modal-close" aria-label="關閉">&times;</button>
+    <div class="tm-head">
+      <img class="tm-photo" src="images/team/huang.jpg" alt="黃玫瑰">
+      <div class="tm-id"><h3>黃玫瑰<span class="tm-role">諮商心理師</span></h3>
+      <div class="tm-badge">高雄市幸福家庭心理諮商所 所長／諮商心理師</div></div>
+    </div>
+    <blockquote class="tm-quote">玫瑰希望陪伴案主走過人生低谷，重現幸福希望。</blockquote><p class="tm-para">心理諮商理念｜個人創傷源可能來自家庭、來自學校與職場，或來自社區的長期或驟變的壓力。每個人一開始都會想辦法解決，如果不如預期，不妨找心理師談談。玫瑰的心理諮商理念著重在協助案主看懂為什麼自己會受困在此，也協助案主看到自己與身邊的支持力量有哪些，最重要的是陪伴案主走過，重現希望。玫瑰心理師有50年直接或間接的助人經驗，從早期療育到臨終關懷，從青少年處遇到犯罪者心理治療，從弱勢族群扶助到權貴者的壓力調適，玫瑰均有實務經驗。從談話治療到催眠治療，玫瑰也都有專業的訓練與知能。有緣與案主相遇，玫瑰衷心感謝神的安排。</p><div class="tm-group"><h4>證書與證照</h4><ul><li>諮商心理師證書（諮心字第000101號）</li><li>高市諮商心理師執業執照（高市衛醫諮商《楠》執字第1110125003號）</li></ul></div><div class="tm-group"><h4>學歷</h4><ul><li>美國佛羅里達大學心理諮商師教育研究所 家庭與婚姻諮商博士（2001）</li><li>國立臺灣師範大學教育心理與諮商輔導研究所碩士</li><li>國立臺灣師範大學教育系學士</li></ul></div><div class="tm-group"><h4>專長</h4><ul><li>家族治療、家庭與伴侶諮商、團體諮商、性別議題諮商</li><li>社區資源整合、弱勢團體處遇、精神醫療領域心理治療、訴訟輔導</li></ul></div><div class="tm-group"><h4>現任</h4><ul><li>高雄市幸福家庭心理諮商所所長／諮商心理師</li><li>台灣幸福家庭學會理事長</li><li>衛生福利部 15～45 歲青壯族心理健康支持方案特約心理諮商所心理師</li><li>台灣糖業公司外聘諮商心理師</li><li>鑫陽鋼鐵股份有限公司外聘諮商心理師</li></ul></div><div class="tm-group"><h4>過去重要經歷｜教職</h4><ul><li>大仁科技大學家庭與伴侶研究中心主任（100～108年7月退休）</li><li>高雄醫學大學醫學社會暨社工系兼任助理教授（94～103學年度）</li></ul></div><div class="tm-group"><h4>過去重要經歷｜諮商心理師／督導</h4><ul><li>高雄市繪心庭心理諮商所執業諮商心理師／督導</li><li>高雄市安心田心理諮商所執業諮商心理師</li><li>高雄張老師中心執業諮商心理師</li><li>義大醫院暨國軍高雄總醫院美沙冬替代療法報備支援諮商心理師（2009）／督導</li></ul></div><div class="tm-group"><h4>委員與顧問</h4><ul><li>蘋果日報兩性關係諮詢顧問</li><li>高雄諮商心理師公會監事（2007～2008）</li><li>屏東縣政府家庭暴力暨性侵害防治委員會委員（2006.2～2008.1）</li><li>高雄市政府家庭暴力暨性侵害防治委員會委員（2000～2002）</li></ul></div><div class="tm-group"><h4>得獎紀錄</h4><ul><li>Annual Scientific Paper Award, Pacific Rim Regional Congress of Group Psychotherapy and Asia Pacific Conference on Psychotherapy（2005）</li><li>教育部六年輔導計劃璞玉專案有功人員（1992）</li><li>教育部表揚社教有功人員（1991）</li><li>中國輔導學會表揚輔導工作成績卓著（1991）</li></ul></div><div class="tm-group"><h4>學位論文</h4><ul><li>博士論文：Huang, M. K. (2001). A comparison study among three approaches to reduce marital problems and depressive symptoms. University of Florida.</li><li>碩士論文：黃玫瑰（1995）壓力調適與前程發展團體諮商方案對生涯未定向社會青年之輔導效果研究</li></ul></div><div class="tm-group"><h4>聯絡</h4><ul><li>電話：0931890895</li><li>E-mail：fammarrc@yahoo.com.tw／fammarrc@gmail.com</li><li>聯絡地址：高雄郵政第 30-97 號信箱</li><li>幸福家庭心理諮商所聯絡手機：0970099006</li></ul></div>
+  </div>
+</div>
+<div class="tm-modal" id="tm-detail-lee" role="dialog" aria-modal="true" aria-label="李珣 完整介紹" hidden>
+  <div class="tm-modal-card">
+    <button class="tm-modal-close" aria-label="關閉">&times;</button>
+    <div class="tm-head">
+      <img class="tm-photo" src="images/team/lee.jpg" alt="李珣">
+      <div class="tm-id"><h3>李珣<span class="tm-role">諮商心理師</span></h3>
+      <div class="tm-badge">諮商心理師</div></div>
+    </div>
+    <div class="tm-group"><h4>證書與執照</h4><ul><li>諮商心理師證書（諮心字第000443號）</li><li>執照字號：高市衛諮商（燕）執字第R221393909號</li></ul></div><div class="tm-group"><h4>其他證書</h4><ul><li>美國 ACS（American College of Sexologist）性學家</li><li>台灣性學會性教育師、性諮詢師、性治療師</li><li>世界華人性學家協會（WACS）性治療師</li></ul></div><div class="tm-group"><h4>學歷</h4><ul><li>樹德科技大學人類性學研究所博士</li><li>美國加州 San Jose State University 諮商碩士</li><li>高雄師範大學英語系</li></ul></div><div class="tm-group"><h4>諮商經歷</h4><ul><li>樹德科技大學諮商與特教資源中心主任</li><li>高雄張老師中心義張、督導、團體催化員、講師</li><li>內政部家庭暴力加害者處遇計畫特約心理師</li><li>中華溝通分析協會（TTAA）特約心理師</li></ul></div><div class="tm-group"><h4>專長</h4><ul><li>性諮商、性治療、親密關係</li><li>心理治療、人際關係與溝通</li><li>各種議題之短期治療</li></ul></div>
+  </div>
+</div>
+<div class="tm-modal" id="tm-detail-wang" role="dialog" aria-modal="true" aria-label="王聲偉 完整介紹" hidden>
+  <div class="tm-modal-card">
+    <button class="tm-modal-close" aria-label="關閉">&times;</button>
+    <div class="tm-head">
+      <img class="tm-photo" src="images/team/wang.jpg" alt="王聲偉">
+      <div class="tm-id"><h3>王聲偉<span class="tm-role">諮商心理師</span></h3>
+      <div class="tm-badge">幸福家庭心理所報備支援心理師</div></div>
+    </div>
+    <div class="tm-group"><h4>現職</h4><ul><li>高雄市左營區文府國小專任輔導教師（2014.8－迄今）</li><li>幸福家庭心理所報備支援心理師</li></ul></div><div class="tm-group"><h4>學歷與證照</h4><ul><li>國立嘉義大學輔導與諮商學系學士、碩士</li><li>衛福部諮商心理師考試及格（諮心字第001549號）</li><li>國民小學教師證書（小字第9503721號）</li><li>國民小學教師證書加註輔導專長（小字第10500118號）</li></ul></div><div class="tm-group"><h4>經歷</h4><ul><li>海巡署中巡局心理輔導員</li><li>台南縣龍崎鄉龍崎國小代課教師</li><li>永達技術學院專任諮商心理師</li><li>嘉義大學輔導與諮商學系家庭與社區諮商中心特約心理師</li><li>雲林縣雲萱基金會目睹家庭暴力兒童少年處遇方案特約心理師</li><li>嘉義市政府教育處學諮中心專任諮商心理師</li><li>新北市中和區中和國小專任輔導教師</li></ul></div><div class="tm-group"><h4>演講與授課</h4><ul><li>嘉義大學進修推廣部兼任講師：個別諮商、團體諮商、心理衛生健康、青少年問題輔導（2011－2017）</li><li>中國東北師範大學「兩岸家庭教育專業建設與合作論壇」分享：家校合作頗析（2016.7）、台灣國民小學家校共育案例分析（2017.7）、家庭教育的學科新視域（2018.7）、台灣家校合作解決孩子問題的作法（2023.7）</li><li>嘉義市、台東縣、連江縣家庭教育中心志工培訓講師（2023.7－8）：家庭與學校合作處理孩子個案問題、家庭資源管理與消費</li></ul></div><div class="tm-group"><h4>專長領域</h4><ul><li>學校個別及團體諮商</li><li>家庭教育與親子互動</li><li>人際關係與溝通</li><li>家校合作與互動</li></ul></div><div class="tm-group"><h4>相關研究及著作（節錄）</h4><ul><li>王以仁、王聲偉（2003）創新的中國字猜謎初探。2003 創造力實踐歷程研討會論文集</li><li>王以仁、楊如蒼、王聲偉（2004）原住民國民小學學童家長親職教育需求之研究。2004 兩岸家庭教育學術研討會論文集</li><li>王以仁、王聲偉（2007）家庭中生命教育的有效推展。當前家庭教育的挑戰與對策。台北：師大書苑</li><li>王聲偉、曾迎新（2008）國中生壓力因應團體方案施行之初探</li><li>王以仁、王聲偉（2008）中輟生的問題成因與介入策略。教育研究月刊，172</li><li>吳淑琬、王以仁、王聲偉、王聲柔（2013）大學生生涯適應力量表指導手冊。台北：心理出版社</li><li>王以仁、王聲偉（2018）學校家長志工通過學習型組織推動家庭教育之探析。2018 中華家庭教育學科建設論壇手冊</li></ul></div>
+  </div>
+</div>
+<div class="tm-modal" id="tm-detail-wu" role="dialog" aria-modal="true" aria-label="吳玉明 完整介紹" hidden>
+  <div class="tm-modal-card">
+    <button class="tm-modal-close" aria-label="關閉">&times;</button>
+    <div class="tm-head">
+      <img class="tm-photo" src="images/team/wu.jpg" alt="吳玉明">
+      <div class="tm-id"><h3>吳玉明<span class="tm-role">諮商心理師</span></h3>
+      <div class="tm-badge">幸福家庭心理諮商所 諮商心理師</div></div>
+    </div>
+    <blockquote class="tm-quote">生命中的高山低谷，都是來幫助我們更認識自己；唯有站在認識自己的基礎之上，我們才能不斷遇見自己更寬闊的可能性——願我們一起找到屬於自己生命的美好！</blockquote><div class="tm-group"><h4>證號</h4><ul><li>諮商心理師證書（諮心字第002866號）</li><li>諮商督導證書（台輔諮督證字第111031號）</li></ul></div><div class="tm-group"><h4>學歷</h4><ul><li>輔仁大學心理學系學士</li><li>國立高雄師範大學諮商心理與復健諮商研究所 諮商心理碩士</li><li>台灣教牧心理研究院 教牧諮商碩士</li></ul></div><div class="tm-group"><h4>專業認證與訓練</h4><ul><li>溝通分析治療</li><li>認知行為治療</li><li>教練模式</li><li>超個人心理治療</li></ul></div><div class="tm-group"><h4>工作經歷｜現職</h4><ul><li>幸福家庭心理諮商所 諮商心理師</li><li>企業員工諮商服務 合作心理師</li><li>身心科診所 合作心理師</li></ul></div><div class="tm-group"><h4>工作經歷｜曾任</h4><ul><li>大專院校學生諮商中心 諮商心理師／諮商督導</li><li>國高中代理輔導老師</li></ul></div><div class="tm-group"><h4>諮商專長</h4><ul><li>個別諮商、團體諮商、伴侶諮商、家族治療</li><li>通訊諮商、英語諮商</li><li>諮商督導</li><li>諮商團體／工作坊、心理健康講座</li><li>擅長主題：個人成長、原生家庭、伴侶諮商、青少年與大專生常見議題、身心健康議題、生涯諮商、靈性諮商、靜心冥想、身心醫學、減重諮商</li></ul></div>
+  </div>
+</div>
+<script>
+(function () {
+  function closeAll() {
+    document.querySelectorAll('.tm-modal').forEach(function (m) { m.hidden = true; });
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.tm-more').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var m = document.getElementById(btn.getAttribute('data-modal'));
+      if (m) { m.hidden = false; document.body.style.overflow = 'hidden'; }
+    });
+  });
+  document.querySelectorAll('.tm-modal').forEach(function (m) {
+    m.addEventListener('click', function (e) { if (e.target === m) closeAll(); });
+    m.querySelector('.tm-modal-close').addEventListener('click', closeAll);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+})();
+</script>
 <!-- team-section-end --></div></div></div></div></div></div></div></div></div></div></div></div><div id="5c7f423a-751f-48a9-afc0-1b35ba430e96" class="s-element-separator" position="1,1,0,2"><div position="1,1,0,2" class="s-element" columnssize="1" elementssize="3"><div class="s-element-content"><div class="s-component s-block s-block-separator s-animation-page-slide_in"> <div><div><div class="s-block-item-inner clearfix" style="position: relative;"><div class=""><div class="s-separator"><div class="s-separator-content"><div class="separator"></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div><div id="9070e150-f6dc-4bc5-91b6-cef8a5206126" class="s-row" position="1,2"><div class="s-row-content "><div id="adb7584f-236f-467e-8858-7a94c855294b" position="1,2,0" class="s-col col-12"><div class="col-list col-align-undefined"><div id="1fb83b41-11be-47a1-97ae-6e387c46ad43" class="s-element-blockcomponentitem" position="1,2,0,0"><div position="1,2,0,0" class="s-element" columnssize="1" elementssize="1"><div class="s-element-content"><div class="s-component s-block s-block-smallfeatureleft s-block-blockcomponentitem "> <div><div><div class="s-block-item-inner clearfix" style="position: relative;"><div class=""><div class="s-feature-list-item-mediaSize-m s-feature-list-item-mediaPosition-alternating s-feature-list-item-vertical-alignment-middle new-feature-list-item" style="--borderColor: #000000;"><div class="s-block-feature  s-rva left vertical-align-middle"><div class="eight columns s-rva-media alpha"><div class="s-item-media-group"><div class="s-component s-media  "><div><div class="s-component-content"><div class="s-img-wrapper"><div class="s-ratio-box" style="max-width: 1045px; max-height: 1567px;"><div class="s-ratio-fill" style="padding-bottom: 149.87%;"></div><div class="s-img-wrapper"><img alt="Section image" title="" class="crop-default lazyloaded" data-description="" data-image-link="javascript:void(0);" width="1045" height="1567" src="images/960935_850070.jpeg" data-src="images/960935_850070_ef8f77.jpeg"></div></div></div></div></div></div></div></div><div class="eight columns s-rva-text omega quarter-offset-left"><div class="s-item-text-group s-animation-page-slide_in"><div class="s-item-title"><div class="s-component s-text   "><div class=""><div class="s-component-content s-font-heading" style="white-space: pre-wrap;"><h3><div class="s-rich-text-wrapper" style="display: block;"><p class="s-rich-text-wrapper">青壯世代心理健康支持方案</p></div></h3></div></div></div></div><div class="s-item-text"><div class="s-component s-text   "><div class=""><div class="s-component-content s-font-body" style="white-space: pre-wrap;"><div class="s-rich-text-wrapper" style="display: block;"><p class="s-rich-text-wrapper s-rich-text-wrapper s-rich-text-wrapper s-rich-text-wrapper">本所與我國衛生福利部合作執行青壯組心理健康支持方案「14～45歲青壯族心理健康支持方案」。青壯族可以使用面對面諮商與通訊諮商與本所心理諮商師會談。請撥0970099006。</p></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></li><li class="slide s-section-3 " id="section-f_1df9d509-ef3e-43fd-bd99-ef2cc3d2e1c8"><div class="waypoint"></div><div class="section-anchor"></div><div class="css-1mehnf1 css-11tmd1j0"><div class=" lazyloaded s-portfolio-section s-section s-store-section   _animate-background background-image " data-react-style="{}"><div class="container"><div class="columns sixteen"><div class="s-title-group"><div class="s-title-beta-s6 s-title"><div class="s-component s-text   "><div class=""><div class="s-component-content s-font-title" style="white-space: pre-wrap;"><div class="s-rich-text-wrapper" style="display: block; "><h2 class=" s-title s-font-title">服務介紹</h2><h4 class="pf-subtitle s-font-body">Service</h4></div></div></div></div></div></div></div><div class="s-ecommerce-container"><div class="s-component s-ecommerce css-m3iyj3"><div class="s-ecommerce-content"><div class="s-ecommerce-products-wrapper structure-rows"><div><div class="s-ecommerce-row-view-wrapper"><div class="s-ecommerce-row-view-product"><div class="s-ecommerce-row-view-image-package columns eight" style="min-height: 50px;"><div class="s-ecommerce-row-view-product-image-wrapper auto"><div class="slider-wrapper"><div class="slick-slider slick-initialized" dir="ltr"><button type="button" data-role="none" class="slick-arrow slick-prev" style="display: block;"> Previous</button><div class="slick-list" style="height: 0px;"><div class="slick-track" style="opacity: 1; transform: translate3d(0px, 0px, 0px);"><div data-index="-1" tabindex="-1" class="slick-slide slick-cloned" aria-hidden="true" style="width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/375626_497278.jpeg"></div></div></div><div data-index="0" class="slick-slide slick-active slick-current" tabindex="-1" aria-hidden="false" style="outline: none; width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/485900_721146.png"></div></div></div><div data-index="1" class="slick-slide" tabindex="-1" aria-hidden="true" style="outline: none; width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/661283_78832.jpeg"></div></div></div><div data-index="2" class="slick-slide" tabindex="-1" aria-hidden="true" style="outline: none; width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/173399_705779.jpeg"></div></div></div><div data-index="3" class="slick-slide" tabindex="-1" aria-hidden="true" style="outline: none; width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/375626_497278.jpeg"></div></div></div><div data-index="4" tabindex="-1" class="slick-slide slick-cloned" aria-hidden="true" style="width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/485900_721146.png"></div></div></div><div data-index="5" tabindex="-1" class="slick-slide slick-cloned" aria-hidden="true" style="width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/661283_78832.jpeg"></div></div></div><div data-index="6" tabindex="-1" class="slick-slide slick-cloned" aria-hidden="true" style="width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/173399_705779.jpeg"></div></div></div><div data-index="7" tabindex="-1" class="slick-slide slick-cloned" aria-hidden="true" style="width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/375626_497278.jpeg"></div></div></div></div></div><button type="button" data-role="none" class="slick-arrow slick-next" style="display: block;"> Next</button></div><ul class="slider-dot-wrapper"><li class="slider-dot selected"></li><li class="slider-dot"></li><li class="slider-dot"></li><li class="slider-dot"></li></ul></div><div class="image-wrapper"><div class="s-img-wrapper"><img alt="家庭與伴侶心理諮商" src="images/485900_721146.png" width="100%" class=" lazyloaded"></div></div></div></div><div class="s-ecommerce-row-view-product-detail-panel s-font-body columns six"><div class="s-ecommerce-row-view-product-name"><h1>家庭與伴侶心理諮商</h1></div><div class="s-ecommerce-row-view-product-desc"><div>家庭與伴侶諮商-指的是心理師跟一對伴侶或夫妻，或有小孩在內，或有公婆在內的團體性會談。玫瑰心理師處理過婆媳問題，夫妻問題，情侶問題，親子問題等。無論是配偶有外遇對象，隔代教養家庭，離婚與繼親家庭，各類型的家庭暴力問題，眾多親戚干擾的夫妻問題等，均有處理經驗。<br></div><div class="view-detail-btn">查看更多詳情...</div></div></div></div><div class="s-ecommerce-row-view-product"><div class="s-ecommerce-row-view-image-package columns eight" style="min-height: 50px;"><div class="s-ecommerce-row-view-product-image-wrapper auto"><div class="slider-wrapper"><div class="slick-slider slick-initialized" dir="ltr"><button type="button" data-role="none" class="slick-arrow slick-prev" style="display: block;"> Previous</button><div class="slick-list" style="height: 0px;"><div class="slick-track" style="opacity: 1; transform: translate3d(0px, 0px, 0px);"><div data-index="-1" tabindex="-1" class="slick-slide slick-cloned" aria-hidden="true" style="width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/908066_585632.jpeg"></div></div></div><div data-index="0" class="slick-slide slick-active slick-current" tabindex="-1" aria-hidden="false" style="outline: none; width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/874246_499327.png"></div></div></div><div data-index="1" class="slick-slide" tabindex="-1" aria-hidden="true" style="outline: none; width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/20520_705829.jpeg"></div></div></div><div data-index="2" class="slick-slide" tabindex="-1" aria-hidden="true" style="outline: none; width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/791212_950622.jpeg"></div></div></div><div data-index="3" class="slick-slide" tabindex="-1" aria-hidden="true" style="outline: none; width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/908066_585632.jpeg"></div></div></div><div data-index="4" tabindex="-1" class="slick-slide slick-cloned" aria-hidden="true" style="width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/874246_499327.png"></div></div></div><div data-index="5" tabindex="-1" class="slick-slide slick-cloned" aria-hidden="true" style="width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/20520_705829.jpeg"></div></div></div><div data-index="6" tabindex="-1" class="slick-slide slick-cloned" aria-hidden="true" style="width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/791212_950622.jpeg"></div></div></div><div data-index="7" tabindex="-1" class="slick-slide slick-cloned" aria-hidden="true" style="width: 0px;"><div><div class="slide-thumb" tabindex="-1" style="width: 100%; display: inline-block;"><img src="images/908066_585632.jpeg"></div></div></div></div></div><button type="button" data-role="none" class="slick-arrow slick-next" style="display: block;"> Next</button></div><ul class="slider-dot-wrapper"><li class="slider-dot selected"></li><li class="slider-dot"></li><li class="slider-dot"></li><li class="slider-dot"></li></ul></div><div class="image-wrapper"><div class="s-img-wrapper"><img alt="個別心理諮商" src="images/874246_499327.png" width="100%" class=" lazyloaded"></div></div></div></div><div class="s-ecommerce-row-view-product-detail-panel s-font-body columns six"><div class="s-ecommerce-row-view-product-name"><h1>個別心理諮商</h1></div><div class="s-ecommerce-row-view-product-desc"><div>個別諮商-指的是案主跟心理師一對一的心理諮商。玫瑰心理師以前處理過的案例包括哀傷輔導、自傷殺、學業問題、職場工作的問題、學校職場與家庭的人際衝突、親密關係的分與合、有自卑感讓自己不敢據理力爭、不敢努力往前、不敢爭取自己應有的權益等等問題。</div><div class="view-detail-btn">查看更多詳情...</div></div></div></div></div></div></div></div></div></div></div></div></div></li><li class="slide s-section-4 " id="section-f_52ef2ac8-642f-45d6-a607-5e1c7f94394f"><div class="waypoint"></div><div class="section-anchor"></div><div>
   <div class="lazyload lazyloaded s-new-media-section s-section s-media-section     s-media-new-mobile-layout _animate-background background-image" data-react-style="{}"><div class="container"><div class="columns sixteen"></div>
     <div class="s-mh s-layout-normal s-repeatable"><div class="s-section-item-wrapper "><div data-sorting-index="0" class="columns sixteen s-repeatable-item"><div class="clearfix"><div class="new-media-item-wrapper"><div class=" media-top-text"><div class="s-item-text-group s-animation-page-slide_in title-polish"><div class="s-title"><div class="s-component s-text   "><div class=""><div class="s-component-content s-font-title" style="white-space: pre-wrap;"><h2><div class="s-rich-text-wrapper" style="display: block; "><p class=" s-rich-text-wrapper"><strong>國家補助：心理諮商促進身心健康</strong></p></div></h2></div></div></div></div></div></div><div class="s-item-media-wrapper s-mhi "><div class="s-item-media-group"><div class="s-component s-media s-animation-page-slide_in"><div><div class="s-component-content"><div class="s-img-wrapper"><div class="s-ratio-box" style="max-width: 1024px; max-height: 1536px;"><div class="s-ratio-fill" style="padding-bottom: 150%;"></div><div class="s-img-wrapper"><img alt="Section image" title="" class="crop-default ls-is-cached lazyloaded" data-description="" data-image-link="javascript:void(0);" width="1024" height="1536" src="images/796863_596667.jpeg" data-src="images/796863_596667_ef8f77.jpeg"></div></div></div></div></div></div></div></div></div></div></div><div data-sorting-index="1" class="columns sixteen s-repeatable-item s-last-row"><div class="clearfix"><div class="new-media-item-wrapper"><div class=" media-top-text"><div class="s-item-text-group title-polish"><div class="s-title"><div class="s-component s-text   "><div class=""><div class="s-component-content s-font-title" style="white-space: pre-wrap;"><h2><div class="s-rich-text-wrapper" style="display: block; "><p class=" s-rich-text-wrapper"><strong>活動方案｜聯絡資訊</strong></p></div></h2></div></div></div></div></div></div><div class="s-item-media-wrapper s-mhi "><div class="s-item-media-group"><div class="s-component s-media "><div><div class="s-component-content"><div class="s-img-wrapper"><div class="s-ratio-box" style="max-width: 1023px; max-height: 1537px;"><div class="s-ratio-fill" style="padding-bottom: 150.34%;"></div><div class="s-img-wrapper"><img alt="Section image" title="" class="lazyload crop-default" data-description="" data-image-link="javascript:void(0);" width="1023" height="1537" src="images/912051_355137.png" data-src="images/912051_355137_ef8f77.png"></div></div></div></div></div></div></div></div></div></div></div></div></div>
