@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!el.id) el.id = '_' + (i + 1);
   });
   // 2. smooth scroll for #_N links
-  document.querySelectorAll('a[href^='#_'], a[href='#counselors']').forEach(function (a) {
+  document.querySelectorAll('a[href^="#_"], a[href="#counselors"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var t = document.getElementById(a.getAttribute('href').slice(1));
       if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
